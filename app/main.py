@@ -28,3 +28,24 @@ def route_est_premier(n: int):
         return {"n": n, "est_premier": est_premier(n)}
     except ValueError as e:
         raise HTTPException(400, detail=str(e))
+
+
+    
+
+from fastapi import APIRouter, FastAPI
+
+from app.outils.math import pgcd
+
+router = APIRouter()
+
+@router.get("/pgcd/{a}/{b}")
+def calculer_pgcd(a: int, b: int):
+    try:
+        resultat = pgcd(a, b)
+        return {
+            "a": a,
+            "b": b,
+            "pgcd": resultat
+        }
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))

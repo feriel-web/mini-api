@@ -17,3 +17,13 @@ def est_premier(n: int) -> bool:
             return False
 
     return True
+
+
+def pgcd(a: int, b: int) -> int:
+    if a < 0 or b < 0:
+        raise ValueError("Les nombres doivent être positifs ou nuls")
+
+    while b:
+        a, b = b, a % b
+
+    return a
