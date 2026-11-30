@@ -32,8 +32,10 @@ def route_est_premier(n: int):
 
     
 
+from fastapi import APIRouter, FastAPI
+
 from app.outils.math import pgcd
-from fastapi import FastAPI, APIRouter
+
 router = APIRouter()
 
 @router.get("/pgcd/{a}/{b}")

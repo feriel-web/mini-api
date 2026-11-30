@@ -1,6 +1,6 @@
 import pytest
 
-from app.outils.math import est_premier, factorielle
+from app.outils.math import est_premier, factorielle, pgcd
 
 
 def test_factorielle_de_5():
@@ -34,7 +34,8 @@ def test_est_premier_negative():
 
 
 
-from app.outils.math import pgcd
+
+
 
 def test_pgcd_12_18():
     assert pgcd(12, 18) == 6
