@@ -1,0 +1,44 @@
+name: Deploy
+
+# Se lance seulement quand on pousse un tag qui commence par "v" 
+on:
+  push:
+    tags:
+      - "v*"
+
+# Autorisation de publier une image sur ghcr.io
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Récupère le code du dépôt
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      # 2. Se connecte à ghcr.io avec le jeton fourni par GitHub
+      - name: Connexion à ghcr.io
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # 3. Prépare le nom de l'image (ghcr.io/feriel-web/mini-api:v1.0.0)
+      - name: Préparer le nom de l'image
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+
+      # 4. Construit l'image avec le Dockerfile et la publie
+      - name: Construire et publier l'image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
