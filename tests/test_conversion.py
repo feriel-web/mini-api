@@ -2,10 +2,12 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.outils.conversion import celsius_fahrenheit
+from app.outils.conversion import celsius_fahrenheit, km_miles
 
 client = TestClient(app)
 
+
+# --- celsius_fahrenheit ---
 
 def test_celsius_fahrenheit_100():
     assert celsius_fahrenheit(100) == 212
@@ -28,4 +30,30 @@ def test_route_celsius_fahrenheit():
 
 def test_route_celsius_fahrenheit_zero_absolu():
     response = client.get("/celsius_fahrenheit/-300")
+    assert response.status_code == 400
+
+
+# --- km_miles ---
+
+def test_km_miles_10():
+    assert km_miles(10) == pytest.approx(6.21, abs=0.01)
+
+
+def test_km_miles_0():
+    assert km_miles(0) == 0
+
+
+def test_km_miles_negatif():
+    with pytest.raises(ValueError):
+        km_miles(-5)
+
+
+def test_route_km_miles():
+    response = client.get("/km_miles/10")
+    assert response.status_code == 200
+    assert response.json()["miles"] == pytest.approx(6.21, abs=0.01)
+
+
+def test_route_km_miles_negatif():
+    response = client.get("/km_miles/-5")
     assert response.status_code == 400
