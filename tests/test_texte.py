@@ -33,12 +33,14 @@ def test_palindrome_vide():
 def test_route_est_palindrome():
     response = client.get("/est_palindrome/radar")
     assert response.status_code == 200
-    assert response.json() == {"texte": "radar", "est_palindrome": True}
+    assert response.json() == {"resultat": True, "erreur": None, "version": "1.1.0"}
 
 
 def test_route_est_palindrome_vide():
     response = client.get("/est_palindrome/%20")
     assert response.status_code == 400
+    assert response.json()["resultat"] is None
+    assert response.json()["erreur"] == "Le texte ne doit pas être vide"
 
 
 # --- inverser ---
@@ -59,12 +61,13 @@ def test_inverser_vide():
 def test_route_inverser():
     response = client.get("/inverser/python")
     assert response.status_code == 200
-    assert response.json() == {"texte": "python", "resultat": "nohtyp"}
+    assert response.json() == {"resultat": "nohtyp", "erreur": None, "version": "1.1.0"}
 
 
 def test_route_inverser_vide():
     response = client.get("/inverser/%20")
     assert response.status_code == 400
+    assert response.json()["resultat"] is None
 
 
 # --- compter_voyelles ---
@@ -89,9 +92,10 @@ def test_compter_voyelles_vide():
 def test_route_compter_voyelles():
     response = client.get("/compter_voyelles/bonjour")
     assert response.status_code == 200
-    assert response.json() == {"texte": "bonjour", "voyelles": 3}
+    assert response.json() == {"resultat": 3, "erreur": None, "version": "1.1.0"}
 
 
 def test_route_compter_voyelles_vide():
     response = client.get("/compter_voyelles/%20")
     assert response.status_code == 400
+    assert response.json()["resultat"] is None
