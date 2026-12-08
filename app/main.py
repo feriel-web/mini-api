@@ -1,6 +1,7 @@
 
 from fastapi import FastAPI, HTTPException
 
+from app.outils.conversion import celsius_fahrenheit
 from app.outils.math import est_premier, factorielle, pgcd
 from app.outils.texte import compter_voyelles, est_palindrome, inverser
 
@@ -63,5 +64,13 @@ def route_inverser(texte: str):
 def route_compter_voyelles(texte: str):
     try:
         return {"texte": texte, "voyelles": compter_voyelles(texte)}
+    except ValueError as e:
+        raise HTTPException(400, detail=str(e))
+
+    # Route celsius_fahrenheit : convertit des degrés Celsius en Fahrenheit.
+@app.get("/celsius_fahrenheit/{c}")
+def route_celsius_fahrenheit(c: float):
+    try:
+        return {"celsius": c, "fahrenheit": celsius_fahrenheit(c)}
     except ValueError as e:
         raise HTTPException(400, detail=str(e))
