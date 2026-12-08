@@ -1,7 +1,7 @@
 
 from fastapi import FastAPI, HTTPException
 
-from app.outils.conversion import celsius_fahrenheit
+from app.outils.conversion import celsius_fahrenheit, km_miles
 from app.outils.math import est_premier, factorielle, pgcd
 from app.outils.texte import compter_voyelles, est_palindrome, inverser
 
@@ -72,5 +72,13 @@ def route_compter_voyelles(texte: str):
 def route_celsius_fahrenheit(c: float):
     try:
         return {"celsius": c, "fahrenheit": celsius_fahrenheit(c)}
+    except ValueError as e:
+        raise HTTPException(400, detail=str(e))
+
+    # Route km_miles : convertit des kilomètres en miles.
+@app.get("/km_miles/{km}")
+def route_km_miles(km: float):
+    try:
+        return {"km": km, "miles": km_miles(km)}
     except ValueError as e:
         raise HTTPException(400, detail=str(e))
