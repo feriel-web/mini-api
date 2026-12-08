@@ -1,8 +1,8 @@
 
 from fastapi import FastAPI, HTTPException
 
-from app.outils.math import est_premier, factorielle
-from app.outils.texte import inverser
+from app.outils.math import est_premier, factorielle, pgcd
+from app.outils.texte import compter_voyelles, est_palindrome, inverser
 
 app = FastAPI(title="Mini API")
 
@@ -31,30 +31,37 @@ def route_est_premier(n: int):
         raise HTTPException(400, detail=str(e))
 
 
-    
-
-from fastapi import APIRouter, FastAPI
-
-from app.outils.math import pgcd
-
-router = APIRouter()
-
-@router.get("/pgcd/{a}/{b}")
-def calculer_pgcd(a: int, b: int):
+# Route pgcd : calcule le plus grand diviseur commun de deux nombres.
+@app.get("/pgcd/{a}/{b}")
+def route_pgcd(a: int, b: int):
     try:
-        resultat = pgcd(a, b)
-        return {
-            "a": a,
-            "b": b,
-            "pgcd": resultat
-        }
+        return {"a": a, "b": b, "pgcd": pgcd(a, b)}
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raise HTTPException(400, detail=str(e))
+
+
+# Route est_palindrome : vérifie si un texte se lit pareil dans les deux sens.
+@app.get("/est_palindrome/{texte}")
+def route_est_palindrome(texte: str):
+    try:
+        return {"texte": texte, "est_palindrome": est_palindrome(texte)}
+    except ValueError as e:
+        raise HTTPException(400, detail=str(e))
+
 
 # Route inverser : renvoie le texte écrit à l'envers.
 @app.get("/inverser/{texte}")
 def route_inverser(texte: str):
     try:
         return {"texte": texte, "resultat": inverser(texte)}
+    except ValueError as e:
+        raise HTTPException(400, detail=str(e))
+
+
+# Route compter_voyelles : renvoie le nombre de voyelles du texte.
+@app.get("/compter_voyelles/{texte}")
+def route_compter_voyelles(texte: str):
+    try:
+        return {"texte": texte, "voyelles": compter_voyelles(texte)}
     except ValueError as e:
         raise HTTPException(400, detail=str(e))
