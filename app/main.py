@@ -2,6 +2,7 @@
 from fastapi import FastAPI, HTTPException
 
 from app.outils.math import est_premier, factorielle
+from app.outils.texte import inverser
 
 app = FastAPI(title="Mini API")
 
@@ -49,3 +50,11 @@ def calculer_pgcd(a: int, b: int):
         }
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+# Route inverser : renvoie le texte écrit à l'envers.
+@app.get("/inverser/{texte}")
+def route_inverser(texte: str):
+    try:
+        return {"texte": texte, "resultat": inverser(texte)}
+    except ValueError as e:
+        raise HTTPException(400, detail=str(e))
