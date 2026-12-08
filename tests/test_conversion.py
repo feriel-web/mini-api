@@ -25,12 +25,13 @@ def test_celsius_fahrenheit_zero_absolu():
 def test_route_celsius_fahrenheit():
     response = client.get("/celsius_fahrenheit/100")
     assert response.status_code == 200
-    assert response.json() == {"celsius": 100, "fahrenheit": 212}
+    assert response.json() == {"resultat": 212, "erreur": None, "version": "1.1.0"}
 
 
 def test_route_celsius_fahrenheit_zero_absolu():
     response = client.get("/celsius_fahrenheit/-300")
     assert response.status_code == 400
+    assert response.json()["resultat"] is None
 
 
 # --- km_miles ---
@@ -51,12 +52,13 @@ def test_km_miles_negatif():
 def test_route_km_miles():
     response = client.get("/km_miles/10")
     assert response.status_code == 200
-    assert response.json()["miles"] == pytest.approx(6.21, abs=0.01)
+    assert response.json()["resultat"] == pytest.approx(6.21, abs=0.01)
 
 
 def test_route_km_miles_negatif():
     response = client.get("/km_miles/-5")
     assert response.status_code == 400
+    assert response.json()["resultat"] is None
 
 
 # --- euros_devise ---
@@ -92,3 +94,8 @@ def test_route_euros_devise():
 def test_route_euros_devise_inconnue():
     response = client.get("/euros_devise/100/XXX")
     assert response.status_code == 400
+    assert response.json() == {
+        "resultat": None,
+        "erreur": "Devise inconnue : XXX",
+        "version": "1.1.0",
+    }
