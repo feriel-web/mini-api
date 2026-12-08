@@ -2,6 +2,7 @@
 from fastapi import FastAPI, HTTPException
 
 from app.outils.math import est_premier, factorielle
+from app.outils.texte import est_palindrome
 
 app = FastAPI(title="Mini API")
 
@@ -49,3 +50,12 @@ def calculer_pgcd(a: int, b: int):
         }
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+
+# Route est_palindrome : vérifie si un texte se lit pareil dans les deux sens.
+@app.get("/est_palindrome/{texte}")
+def route_est_palindrome(texte: str):
+    try:
+        return {"texte": texte, "est_palindrome": est_palindrome(texte)}
+    except ValueError as e:
+        raise HTTPException(400, detail=str(e))
