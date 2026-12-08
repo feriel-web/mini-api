@@ -2,7 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.outils.conversion import celsius_fahrenheit, km_miles
+from app.outils.conversion import celsius_fahrenheit, euros_devise, km_miles
 
 client = TestClient(app)
 
@@ -56,4 +56,39 @@ def test_route_km_miles():
 
 def test_route_km_miles_negatif():
     response = client.get("/km_miles/-5")
+    assert response.status_code == 400
+
+
+# --- euros_devise ---
+
+def test_euros_devise_100_usd():
+    assert euros_devise(100, "USD") == pytest.approx(110)
+
+
+def test_euros_devise_minuscules():
+    assert euros_devise(100, "usd") == pytest.approx(110)
+
+
+def test_euros_devise_0():
+    assert euros_devise(0, "USD") == 0
+
+
+def test_euros_devise_inconnue():
+    with pytest.raises(ValueError):
+        euros_devise(100, "XXX")
+
+
+def test_euros_devise_negatif():
+    with pytest.raises(ValueError):
+        euros_devise(-10, "USD")
+
+
+def test_route_euros_devise():
+    response = client.get("/euros_devise/100/USD")
+    assert response.status_code == 200
+    assert response.json()["resultat"] == pytest.approx(110)
+
+
+def test_route_euros_devise_inconnue():
+    response = client.get("/euros_devise/100/XXX")
     assert response.status_code == 400
