@@ -1,5 +1,3 @@
-from app.outils.texte import inverser
-
 import pytest
 from fastapi.testclient import TestClient
 
